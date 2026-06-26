@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Аренда оборудования</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="app">
+  <header>
+    <h1>Аренда оборудования</h1>
+    <div id="employee-info">
+      Сотрудник: <span id="employee-id">—</span>
+    </div>
+    <div id="online-status" class="status-online">Online</div>
+  </header>
+
+  <nav id="tabs">
+    <button class="tab active" data-tab="order">Оформление</button>
+    <button class="tab" data-tab="return">Возврат</button>
+    <button class="tab" data-tab="search">Поиск</button>
+  </nav>
+
+  <main>
+    <!-- Tab: Оформление заказа -->
+    <section id="tab-order" class="tab-content active">
+      <h2>Оформление заказа</h2>
+      <div class="form-group">
+        <label for="passport-input">Номер паспорта клиента</label>
+        <div class="input-row">
+          <input type="text" id="passport-input" placeholder="Серия и номер">
+          <button id="find-client-btn" class="btn">Найти</button>
+        </div>
+      </div>
+
+      <div id="client-info" class="hidden">
+        <h3>Данные клиента</h3>
+        <input type="hidden" id="client-id">
+        <div class="form-group">
+          <label>ФИО</label>
+          <input type="text" id="client-name" readonly>
+        </div>
+        <div class="form-group">
+          <label>Телефон</label>
+          <input type="text" id="client-phone" readonly>
+        </div>
+        <div class="form-group">
+          <label>Адрес</label>
+          <input type="text" id="client-address" readonly>
+        </div>
+      </div>
+
+      <div id="client-form" class="hidden">
+        <h3>Новый клиент</h3>
+        <div class="form-group">
+          <label>ФИО</label>
+          <input type="text" id="new-name" placeholder="Иванов Иван Иванович">
+        </div>
+        <div class="form-group">
+          <label>Телефон</label>
+          <input type="text" id="new-phone" placeholder="+7 (999) 999-99-99">
+        </div>
+        <div class="form-group">
+          <label>Адрес</label>
+          <input type="text" id="new-address" placeholder="г. Москва, ул. Примерная, д. 1">
+        </div>
+        <button id="save-client-btn" class="btn">Сохранить клиента</button>
+      </div>
+
+      <div id="order-form" class="hidden">
+        <h3>Выбор оборудования</h3>
+        <div class="form-group">
+          <label>Оборудование</label>
+          <select id="equipment-select">
+            <option value="">— Выберите —</option>
+          </select>
+        </div>
+        <div id="equipment-price" class="hidden">
+          <p>Цена: <span id="price-per-hour"></span> ₽/час · <span id="price-per-day"></span> ₽/сутки</p>
+        </div>
+        <div class="form-group">
+          <label>Срок аренды</label>
+          <div class="input-row">
+            <input type="number" id="duration-input" min="1" value="1" placeholder="Количество">
+            <select id="unit-select">
+              <option value="часы">часы</option>
+              <option value="сутки">сутки</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Стоимость</label>
+          <p id="cost-display" class="cost">0 ₽</p>
+        </div>
+        <button id="create-order-btn" class="btn btn-primary" disabled>Оформить заказ</button>
+      </div>
+
+      <div id="order-result" class="hidden">
+        <h3>Заказ оформлен</h3>
+        <div id="order-details"></div>
+        <div id="print-section">
+          <button id="print-contract-btn" class="btn btn-primary" disabled>Печать договора</button>
+          <p id="print-warning" class="warning hidden">Договор ещё не загружен в базу. Подключитесь к сети и повторите попытку.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab: Возврат -->
+    <section id="tab-return" class="tab-content">
+      <h2>Возврат оборудования</h2>
+      <div class="form-group">
+        <label>Номер заказа</label>
+        <input type="text" id="return-order-input" placeholder="Введите номер заказа">
+        <button id="find-return-order-btn" class="btn">Найти</button>
+      </div>
+      <div id="return-order-info" class="hidden"></div>
+    </section>
+
+    <!-- Tab: Поиск -->
+    <section id="tab-search" class="tab-content">
+      <h2>Поиск заказа</h2>
+      <div class="form-group">
+        <label>Номер заказа</label>
+        <input type="text" id="search-input" placeholder="Введите номер заказа (или отсканируйте штрих-код)">
+        <button id="search-btn" class="btn">Найти</button>
+      </div>
+      <div id="search-result" class="hidden"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="hidden"></div>
+</div>
+
+<div id="print-area" class="hidden"></div>
+
+<script src="js/encryption.js"></script>
+<script src="js/api.js"></script>
+<script src="js/offline.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/contract.js"></script>
+<script src="js/search.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

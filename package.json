@@ -1,0 +1,16 @@
+{
+  "name": "equipment-rental",
+  "version": "1.0.0",
+  "description": "Веб-приложение для учёта выдачи оборудования в аренду",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node server/index.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.0",
+    "sql.js": "^1.11.0",
+    "uuid": "^10.0.0"
+  }
+}
